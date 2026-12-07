@@ -1,11 +1,20 @@
 package ru.mirea.practice7.lab31;
 
 public class Node{
-    private Node parent;
-    private Node[] children;
-    private int[] keys = new int[2];
+    int k1;
+    int k2;
+    int count = 0;
 
-    public Node(){
+    Node left;
+    Node mid;
+    Node right;
 
+    public Node(int k1) {
+        this.k1 = k1;
+        this.count = 1;
+    }
+
+    public boolean isLeaf() {
+        return left == null && mid == null && right == null;
     }
 }

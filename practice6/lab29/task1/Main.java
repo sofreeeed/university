@@ -4,54 +4,30 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        new Vision().setVisible(true);
-        Scanner sc = new Scanner(System.in);
+        Vision vis =  new Vision();
+        vis.setVisible(true);
+        int[] a = vis.getWays();
 
         Map<String, Map<String, Integer>> graph  = new HashMap<>();
-        try {
+
             graph.put("a", new HashMap<>());
-            System.out.println("a-b");
-            int s = sc.nextInt();
-            graph.get("a").put("b", s);
-            System.out.println("a-c");
-            s = sc.nextInt();
-            graph.get("a").put("c", s);
-            System.out.println("a-e");
-            s = sc.nextInt();
-            graph.get("a").put("e", s);
+            graph.get("a").put("b", a[0]);
+            graph.get("a").put("c", a[1]);
+            graph.get("a").put("e", a[2]);
             graph.put("b", new HashMap<>());
-            System.out.println("b-d");
-            s = sc.nextInt();
-            graph.get("b").put("d", s);
-            System.out.println("b-e");
-            s = sc.nextInt();
-            graph.get("b").put("e", s);
+            graph.get("b").put("d", a[3]);
+            graph.get("b").put("e", a[4]);
             graph.put("c", new HashMap<>());
-            System.out.println("c-f");
-            s = sc.nextInt();
-            graph.get("c").put("f", s);
+            graph.get("c").put("f", a[5]);
             graph.put("f", new HashMap<>());
-            System.out.println("f-g");
-            s = sc.nextInt();
-            graph.get("f").put("g", s);
+            graph.get("f").put("g", a[6]);
             graph.put("e", new HashMap<>());
-            System.out.println("e-f");
-            s = sc.nextInt();
-            graph.get("e").put("f", s);
-            System.out.println("e-d");
-            s = sc.nextInt();
-            graph.get("e").put("d", s);
-            System.out.println("e-g");
-            s = sc.nextInt();
-            graph.get("e").put("g", s);
+            graph.get("e").put("f", a[7]);
+            graph.get("e").put("d", a[8]);
+            graph.get("e").put("g", a[9]);
             graph.put("d", new HashMap<>());
-            System.out.println("d-g");
-            s = sc.nextInt();
-            graph.get("d").put("g", s);
+            graph.get("d").put("g", a[10]);
             graph.put("g", new HashMap<>());
-        }catch(Exception e){
-            System.out.println("введено не число");
-        }
 
         HashMap<String, Integer> costs = new HashMap<>();
         costs.put("b", graph.get("a").get("b"));

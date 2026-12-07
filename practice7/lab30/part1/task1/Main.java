@@ -14,6 +14,12 @@ public class Main {
         tree.add(0);
         tree.add(6);
         tree.add(2);
+        tree.add(9);
+        tree.add(8);
+        tree.add(10);
+        tree.display();
+        tree.delete(9);
+        tree.add(-1);
         System.out.println(tree.getMaxWeight(tree.getRoot()));
         System.out.println(tree.size(tree.getRoot()));
         System.out.println(tree.lookup(tree.getRoot(), 1));
